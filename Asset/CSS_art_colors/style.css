@@ -1418,6 +1418,7 @@ body.nav-menu-open { overflow: hidden; }
 .marquee:focus-visible img {
   filter: grayscale(0);
 }
+.marquee img.is-image-error { display: none; }
 .marquee:focus-visible {
   outline: 2px solid #0b1220;
   outline-offset: 3px;
