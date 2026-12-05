@@ -1,18 +1,22 @@
 document.querySelectorAll("[data-scroll-spy]").forEach((nav) => {
   const indicator = nav.querySelector("[data-nav-indicator]");
-  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const links = Array.from(
+    nav.querySelectorAll(".site-nav-list > li:not(.resume-nav-item) > a")
+  );
   const items = links.map((link) => ({
     link,
-    section: document.getElementById(link.getAttribute("href").slice(1))
+    section: link.getAttribute("href").startsWith("#")
+      ? document.getElementById(link.getAttribute("href").slice(1))
+      : null
   }));
   const validItems = items.filter((item) => item.section);
 
-  if (!indicator || validItems.length === 0) {
+  if (!indicator || links.length === 0) {
     return;
   }
 
   items
-    .filter((item) => !item.section)
+    .filter((item) => item.link.getAttribute("href").startsWith("#") && !item.section)
     .forEach((item) => {
       console.error("Scroll-spy link has no matching section:", item.link.getAttribute("href"));
     });
@@ -48,6 +52,10 @@ document.querySelectorAll("[data-scroll-spy]").forEach((nav) => {
   links.forEach((link) => {
     link.addEventListener("click", () => setActiveLink(link));
   });
+
+  if (validItems.length === 0) {
+    return;
+  }
 
   if (!("IntersectionObserver" in window)) {
     console.error("IntersectionObserver is required for navigation scroll-spy.");
