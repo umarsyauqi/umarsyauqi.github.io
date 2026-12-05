@@ -534,3 +534,191 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
     transition-duration: .01ms !important;
   }
 }
+
+.resume-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(9, 16, 32, .16);
+}
+.site-nav .resume-nav-button {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  justify-content: center;
+  padding: 0;
+  border-radius: 12px;
+  background: #0b1220;
+  color: #ffffff;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.site-nav .resume-nav-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+}
+.site-nav .resume-nav-button:hover {
+  transform: scale(1.05);
+  background: #0b1220;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(11, 18, 32, .2);
+}
+
+.resume-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  color: #0b1220;
+}
+.resume-topbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 32px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fafafa;
+}
+.resume-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #0b1220;
+  font-size: 18px;
+}
+.resume-status-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.resume-title-short { display: none; }
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.resume-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: #0b1220;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.resume-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(11, 18, 32, .18);
+}
+.resume-download svg,
+.resume-close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.resume-close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #e8e8e8;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b1220;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.resume-close:hover {
+  transform: scale(1.04);
+  background: #f5f5f5;
+}
+.resume-main { padding: 0; }
+.resume-card {
+  width: min(1000px, 92%, calc(70.72vh - 79px));
+  aspect-ratio: 1 / 1.414;
+  margin: 24px auto;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .06);
+  animation: resume-fade-in 600ms ease both;
+}
+.resume-pdf {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1.414;
+  border: 0;
+  border-radius: inherit;
+}
+.resume-fallback {
+  display: flex;
+  width: 100%;
+  min-height: 420px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px;
+  border-radius: inherit;
+  background: #ffffff;
+  text-align: center;
+}
+.resume-fallback p {
+  margin: 0;
+  color: #596174;
+  font-size: 16px;
+}
+.resume-fallback-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: #0b1220;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.resume-fallback-link:hover { background: #17233c; }
+
+@keyframes resume-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .resume-nav-item {
+    gap: 0;
+    margin-left: 2px;
+    padding-left: 6px;
+  }
+  .resume-topbar { padding: 0 16px; }
+  .resume-brand { gap: 8px; font-size: 16px; }
+  .resume-title-full { display: none; }
+  .resume-title-short { display: inline; }
+  .resume-actions { gap: 8px; }
+  .resume-download { padding: 10px 12px; font-size: 13px; }
+  .resume-card {
+    width: min(calc(100% - 24px), calc(70.72vh - 79px));
+    margin: 24px auto;
+    border-radius: 16px;
+  }
+}
