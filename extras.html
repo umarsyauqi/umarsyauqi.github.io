@@ -13,7 +13,7 @@
   <script src="Asset/JS/navbar.js" defer></script>
   <script src="Asset/JS/extras.js" defer></script>
 </head>
-<body class="experience-page-body extras-page-body">
+<body id="top" class="experience-page-body extras-page-body">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="page-nav-header" data-page-navigation>
@@ -42,10 +42,14 @@
   </header>
 
   <main class="experience-main extras-main" id="main">
-    <header class="extras-page-heading" data-extras-reveal>
-      <h1>Extras</h1>
-      <p>Music, events, and an international programme beyond the classroom.</p>
-    </header>
+    <div class="extras-page-intro">
+      <header class="extras-page-heading contact-page-heading" data-extras-reveal>
+        <h1>Extras</h1>
+      </header>
+      <blockquote class="contact-page-intro" data-extras-reveal>
+        <p><strong>“Carpe diem. Seize the day, boys. Make your lives extraordinary.”</strong> — John Keating from <cite>Dead Poets Society</cite></p>
+      </blockquote>
+    </div>
 
     <div class="experience-content extras-content">
       <section class="experience-section extras-section" aria-labelledby="virtuoso-title">
@@ -211,5 +215,10 @@
     </div>
   </main>
 
+  <footer class="site-footer">
+    <a class="brand" href="#top" aria-label="Back to top">umar</a>
+    <span>2026</span>
+    <a class="back-to-top" href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>

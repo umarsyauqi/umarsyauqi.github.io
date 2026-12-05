@@ -1242,27 +1242,168 @@ body.nav-menu-open { overflow: hidden; }
 }
 .experience-work-list li + li { margin-top: 12px; }
 .experience-job-meta { color: #6b7280; }
-.experience-job-title,
-.experience-project-title {
+.experience-job-title {
   margin: 0;
   color: #111111;
   font-size: 16px;
   line-height: 1.5;
 }
-.experience-projects {
+.project-showcase {
+  overflow: hidden;
+  border: 1px solid #e3e0d9;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .5);
+}
+.project-showcase-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.project-showcase-trigger:hover { background: rgba(255, 255, 255, .65); }
+.project-showcase-trigger-copy { min-width: 0; }
+.project-showcase-context {
+  margin: 0 0 6px;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+}
+.project-showcase-trigger-title {
+  display: block;
+  color: #111111;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.project-showcase-trigger-action {
+  flex: 0 0 auto;
+  color: #596174;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.project-showcase-trigger-action span { margin-left: 4px; }
+.project-showcase-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(680px, calc(100% - 32px));
+  max-width: 680px;
+  max-height: min(86vh, 760px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #e3e0d9;
+  border-radius: 16px;
+  background: #fdfdf9;
+  color: #111111;
+}
+.project-showcase-dialog::backdrop {
+  background: rgba(11, 18, 32, .18);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.project-showcase-dialog-content { padding: 24px; }
+.project-showcase-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.project-showcase-dialog-title {
   margin: 0;
+  color: #111111;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.project-showcase-close {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid #e3e0d9;
+  border-radius: 999px;
+  background: transparent;
+  color: #111111;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.project-showcase-close:hover { background: #f1f0eb; }
+.project-dialog-open { overflow: hidden; }
+.project-showcase-overview {
+  margin: 12px 0 0;
+  color: #111111;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.project-showcase-description {
+  margin: 10px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.project-showcase-details {
+  margin: 20px 0 0;
+  border-top: 1px solid #e3e0d9;
+}
+.project-showcase-row {
+  display: grid;
+  grid-template-columns: minmax(110px, .42fr) minmax(0, 1.58fr);
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e3e0d9;
+}
+.project-showcase-row:last-child { border-bottom: 0; }
+.project-showcase-row dt {
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+}
+.project-showcase-row dd {
+  margin: 0;
+  color: #111111;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.project-showcase-stack {
+  padding-top: 16px;
+  border-top: 1px solid #e3e0d9;
+}
+.project-showcase-stack-label {
+  margin: 0;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.project-showcase-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
-.experience-project + .experience-project { margin-top: 32px; }
-.experience-project-description,
-.experience-project-links {
-  margin: 4px 0 0;
-  color: #6b7280;
-  font-size: 15px;
-  line-height: 1.5;
+.project-showcase-tags li {
+  padding: 6px 10px;
+  border: 1px solid #e3e0d9;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .7);
+  color: #303641;
+  font-size: 12px;
+  line-height: 1.4;
 }
-.experience-project-links { color: #111111; }
 .experience-page-body .experience-content a {
   color: #111111;
   text-decoration: underline;
@@ -1319,6 +1460,25 @@ body.nav-menu-open { overflow: hidden; }
 @media (max-width: 600px) {
   .experience-tool-list { gap: 8px; }
   .experience-tool { gap: 8px; padding: 8px 11px; }
+  .project-showcase-trigger {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  .project-showcase-dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 12px;
+  }
+  .project-showcase-dialog-content { padding: 18px; }
+  .project-showcase-dialog-header { gap: 12px; }
+  .project-showcase-dialog-title { font-size: 18px; }
+  .project-showcase-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1327,11 +1487,14 @@ body.nav-menu-open { overflow: hidden; }
   .experience-section.is-visible { animation: none; }
 }
 
-.extras-main { padding: 120px 0 80px; }
+.extras-main { padding: 150px 0 80px; }
+.extras-page-intro {
+  width: min(1120px, calc(100% - 56px));
+  margin: 0 auto 32px;
+}
 .extras-page-heading {
-  width: min(650px, calc(100% - 48px));
-  margin: 0 auto 56px;
-  text-align: center;
+  margin: 0 0 12px;
+  text-align: left;
 }
 .extras-content {
   width: 100%;
@@ -1341,18 +1504,6 @@ body.nav-menu-open { overflow: hidden; }
 .extras-text-column {
   width: min(650px, calc(100% - 48px));
   margin: 0 auto;
-}
-.extras-page-heading h1 {
-  margin: 0;
-  color: #111111;
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.extras-page-heading p {
-  margin: 10px 0 0;
-  color: #111111;
-  font-size: 16px;
 }
 .extras-intro-copy {
   margin: 0;
@@ -1471,7 +1622,8 @@ body.nav-menu-open { overflow: hidden; }
 }
 
 @media (max-width: 719px) {
-  .extras-page-heading h1 { font-size: 26px; }
+  .extras-main { padding-top: 120px; }
+  .extras-page-intro { width: calc(100% - 40px); }
   .marquee,
   .marquee img { height: 180px; }
   .marquee-caption { align-items: flex-start; }

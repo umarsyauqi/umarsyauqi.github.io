@@ -53,26 +53,60 @@
 
       <section class="experience-section" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
-        <ul class="experience-projects">
-          <li class="experience-project">
-            <!-- TODO: replace with real project -->
-            <p class="experience-project-title"><em>Project Title</em> (HTML, CSS, JavaScript, 2026)</p>
-            <p class="experience-project-description">A responsive site that presents personal work and background clearly across devices.</p>
-            <p class="experience-project-links"><a href="#">View Code</a> · <a href="#">Live Demo</a></p>
-          </li>
-          <li class="experience-project">
-            <!-- TODO: replace with real project -->
-            <p class="experience-project-title"><em>Project Title</em> (HTML, CSS, JavaScript, 2026)</p>
-            <p class="experience-project-description">A simple tool that organizes information and makes it easier to find and use.</p>
-            <p class="experience-project-links"><a href="#">View Code</a> · <a href="#">Live Demo</a></p>
-          </li>
-          <li class="experience-project">
-            <!-- TODO: replace with real project -->
-            <p class="experience-project-title"><em>Project Title</em> (HTML, CSS, JavaScript, 2026)</p>
-            <p class="experience-project-description">An accessible web experience designed to make everyday tasks more straightforward.</p>
-            <p class="experience-project-links"><a href="#">View Code</a> · <a href="#">Live Demo</a></p>
-          </li>
-        </ul>
+        <article class="project-showcase" aria-labelledby="campus-electricity-trigger-title">
+          <button class="project-showcase-trigger" type="button" aria-haspopup="dialog" aria-controls="campus-electricity-dialog">
+            <span class="project-showcase-trigger-copy">
+              <span class="project-showcase-context">UTeM</span>
+              <span class="project-showcase-trigger-title" id="campus-electricity-trigger-title">Campus Electricity Usage &amp; Alert Management System</span>
+            </span>
+            <span class="project-showcase-trigger-action">Workshop 1 <span aria-hidden="true">↗</span></span>
+          </button>
+
+          <dialog class="project-showcase-dialog" id="campus-electricity-dialog" aria-labelledby="campus-electricity-title" aria-describedby="campus-electricity-overview">
+            <div class="project-showcase-dialog-content">
+              <header class="project-showcase-dialog-header">
+                <div>
+                  <p class="project-showcase-context">UTeM · Workshop 1</p>
+                  <h3 class="project-showcase-dialog-title" id="campus-electricity-title">Campus Electricity Usage &amp; Alert Management System</h3>
+                </div>
+                <button class="project-showcase-close" type="button" aria-label="Close project details" autofocus>Close</button>
+              </header>
+
+              <p class="project-showcase-overview" id="campus-electricity-overview">A system designed to track building and classroom electricity usage (in kWh), monitor threshold alerts, manage role-based access, and generate usage and alert summary reports across campus blocks and rooms.</p>
+              <p class="project-showcase-description">Developed for a workshop at Universiti Teknikal Malaysia Melaka (UTeM) to help administrators, facilities teams, and lecturers monitor electricity consumption, enforce data and alert business rules, and inspect usage summaries and alert activity through structured records, reports, and visual dashboards.</p>
+
+              <dl class="project-showcase-details">
+                <div class="project-showcase-row">
+                  <dt>Context</dt>
+                  <dd>UTeM · Workshop 1</dd>
+                </div>
+                <div class="project-showcase-row">
+                  <dt>Core Modules</dt>
+                  <dd>Electricity Data Usage, Alert Management, User Management, Block &amp; Classroom Management, Reporting</dd>
+                </div>
+                <div class="project-showcase-row">
+                  <dt>Access &amp; Roles</dt>
+                  <dd>Role-based login &amp; permissions (Admin, Facilities Team, Lecturer)</dd>
+                </div>
+                <div class="project-showcase-row">
+                  <dt>Data &amp; Reporting</dt>
+                  <dd>Relational schema (User, Building, Energy_Usage, Alert), threshold alert logging, and daily/weekly/monthly reports &amp; dashboards</dd>
+                </div>
+              </dl>
+
+              <div class="project-showcase-stack">
+                <p class="project-showcase-stack-label">software &amp; systems used</p>
+                <ul class="project-showcase-tags" aria-label="Software and systems used">
+                  <li>C++</li>
+                  <li>MySQL</li>
+                  <li>SQL</li>
+                  <li>ERD &amp; Flowchart Design</li>
+                  <li>Web / Dashboard UI</li>
+                </ul>
+              </div>
+            </div>
+          </dialog>
+        </article>
       </section>
 
       <section class="experience-section" aria-labelledby="skills-title">
