@@ -45,65 +45,45 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
   position: relative;
   z-index: 10;
   width: 100%;
-  padding: 24px 28px 0;
-  background: rgba(255,255,255,.94);
+  height: 76px;
+  padding: 0;
+  border-bottom: 1px solid #1d2a4e;
+  background: #10172d;
 }
 
 .header-inner {
-  width: min(1120px, 100%);
-  min-height: 52px;
+  width: 100%;
+  height: 76px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 190px 1fr 190px;
+  display: flex;
   align-items: center;
-}
-
-.brand {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
-}
-.brand-mark {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--ink);
-  border-radius: 50% 50% 48% 52%;
-  font-size: 13px;
-  transform: rotate(-8deg);
+  justify-content: center;
 }
 
 .site-nav {
-  justify-self: center;
   display: flex;
   align-items: center;
-  gap: 42px;
-  color: #4d5360;
-  font-size: 13px;
+  justify-content: center;
+  gap: 52px;
+  color: #edf0f8;
+  font-size: 16px;
+  font-weight: 500;
 }
-.site-nav a { transition: color 160ms ease, transform 160ms ease; }
-.site-nav a:hover { color: var(--ink); transform: translateY(-1px); }
-
-.contact-cta {
-  justify-self: end;
-  min-height: 42px;
+.site-nav a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 0 18px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: white;
-  font-size: 13px;
-  font-weight: 600;
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  min-height: 76px;
+  transition: color 160ms ease;
 }
-.contact-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #09102018; }
+.site-nav svg {
+  width: 16px;
+  height: 16px;
+  fill: #dfe5f3;
+  flex-shrink: 0;
+}
+.site-nav a:hover { color: #ffffff; }
+.site-nav a:hover svg { fill: #ffffff; }
 
 .page-shell {
   width: 100%;
@@ -345,23 +325,16 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
 .back-to-top { justify-self: end; color: #596174; font-size: 12px; }
 
 @media (max-width: 760px) {
-  .site-header { padding: 14px 20px 0; }
-  .header-inner {
-    grid-template-columns: 1fr auto;
-  }
-  .brand { grid-column: 1; }
-  .brand-mark { width: 24px; height: 24px; }
-  .contact-cta { grid-column: 2; min-height: 38px; padding: 0 14px; }
+  .site-header { height: 68px; }
+  .header-inner { height: 68px; justify-content: flex-start; overflow-x: auto; }
   .site-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
     width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 15px 0 8px;
-    overflow-x: auto;
+    min-width: 620px;
+    justify-content: space-around;
+    gap: 22px;
+    padding: 0 18px;
   }
-  .site-nav a { font-size: 12px; white-space: nowrap; }
+  .site-nav a { min-height: 68px; gap: 7px; font-size: 13px; white-space: nowrap; }
 
   .hero {
     width: calc(100% - 40px);
