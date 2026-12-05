@@ -1492,6 +1492,7 @@ body.nav-menu-open { overflow: hidden; }
   width: min(1120px, calc(100% - 56px));
   margin: 0 auto 32px;
 }
+.extras-page-intro .contact-page-intro { max-width: 1000px; }
 .extras-page-heading {
   margin: 0 0 12px;
   text-align: left;
