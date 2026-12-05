@@ -182,12 +182,19 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
   letter-spacing: -7px;
   line-height: .98;
 }
-.hero h1 br { display: none; }
+.hero-greeting {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.hero-name { display: block; }
 .selection {
   color: var(--ink);
   text-decoration: none;
 }
-.period { color: #7e8db8; }
 
 .hero-intro {
   max-width: 520px;
@@ -405,10 +412,9 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
   }
   .hero h1 {
     max-width: 600px;
-    font-size: clamp(48px, 15vw, 72px);
-    letter-spacing: -4px;
+    font-size: clamp(40px, 12.5vw, 72px);
+    letter-spacing: -3px;
   }
-  .hero h1 br { display: block; }
   .hero-intro { font-size: 14px; }
 
   .section { width: calc(100% - 40px); margin-bottom: 80px; }
