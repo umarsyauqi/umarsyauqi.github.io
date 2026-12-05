@@ -42,18 +42,16 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
 .motif-rail { display: none; }
 
 .site-header {
-  position: relative;
+  position: fixed;
   z-index: 10;
+  top: 12px;
+  left: 0;
   width: 100%;
-  height: 76px;
-  padding: 0;
-  border-bottom: 1px solid #1d2a4e;
-  background: #10172d;
+  pointer-events: none;
 }
 
 .header-inner {
   width: 100%;
-  height: 76px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -61,29 +59,89 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
 }
 
 .site-nav {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 52px;
-  color: #edf0f8;
-  font-size: 16px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 9999px;
+  background: rgba(18, 22, 32, .92);
+  box-shadow: 0 8px 28px rgba(11, 14, 20, .14);
+  color: rgba(229, 231, 235, .85);
+  font-size: 15px;
   font-weight: 500;
+  pointer-events: auto;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
+
+.site-nav-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .site-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 76px;
-  transition: color 160ms ease;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  color: inherit;
+  transition: color 160ms ease, background-color 160ms ease;
+  white-space: nowrap;
 }
+
+.site-nav a:hover {
+  background: rgba(255, 255, 255, .05);
+  color: #ffffff;
+}
+
+.site-nav a[aria-current="page"] {
+  color: #ffffff;
+}
+
+.site-nav.is-enhanced a[aria-current="page"] {
+  background: transparent;
+}
+
 .site-nav svg {
-  width: 16px;
-  height: 16px;
-  fill: #dfe5f3;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  fill: currentColor;
 }
-.site-nav a:hover { color: #ffffff; }
-.site-nav a:hover svg { fill: #ffffff; }
+
+.nav-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 6px;
+  left: 0;
+  width: 0;
+  height: calc(100% - 12px);
+  border-radius: 9999px;
+  background: #1e2432;
+  pointer-events: none;
+  transition: width 240ms ease, transform 240ms ease;
+}
+
+.site-nav:not(.is-enhanced) .nav-indicator {
+  display: none;
+}
+
+.site-nav a:focus-visible {
+  z-index: 2;
+  outline-color: #9eb4ff;
+}
 
 .page-shell {
   width: 100%;
@@ -164,7 +222,7 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
 .section {
   width: min(1120px, calc(100% - 56px));
   margin: 0 auto 120px;
-  scroll-margin-top: 30px;
+  scroll-margin-top: 90px;
 }
 
 .section-pill {
@@ -182,6 +240,23 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
   font-weight: 600;
 }
 .section-pill span { color: #9aa1ae; }
+
+.blog-placeholder {
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+.blog-placeholder h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  letter-spacing: -.5px;
+}
+.blog-placeholder p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
 
 .work-grid {
   display: grid;
@@ -325,17 +400,6 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
 .back-to-top { justify-self: end; color: #596174; font-size: 12px; }
 
 @media (max-width: 760px) {
-  .site-header { height: 68px; }
-  .header-inner { height: 68px; justify-content: flex-start; overflow-x: auto; }
-  .site-nav {
-    width: 100%;
-    min-width: 620px;
-    justify-content: space-around;
-    gap: 22px;
-    padding: 0 18px;
-  }
-  .site-nav a { min-height: 68px; gap: 7px; font-size: 13px; white-space: nowrap; }
-
   .hero {
     width: calc(100% - 40px);
     min-height: 510px;
@@ -371,6 +435,24 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
     grid-template-columns: 1fr auto;
   }
   .site-footer > span { display: none; }
+}
+
+@media (max-width: 640px) {
+  .site-nav-list { gap: 2px; }
+  .site-nav a {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  .site-nav a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
