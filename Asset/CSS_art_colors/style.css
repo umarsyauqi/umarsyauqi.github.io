@@ -186,11 +186,16 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
   display: block;
   margin-bottom: 10px;
   font-size: clamp(20px, 2.2vw, 28px);
+  font-family: "Times New Roman", Times, serif;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.2;
 }
-.hero-name { display: block; }
+.hero-name {
+  display: block;
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 700;
+}
 .selection {
   color: var(--ink);
   text-decoration: none;
