@@ -10,39 +10,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Asset/CSS_art_colors/style.css">
-  <script src="Asset/JS/pill-navigation.js" defer></script>
+  <script src="Asset/JS/navbar.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <nav class="site-nav" aria-label="Main navigation" data-scroll-spy>
-        <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
-        <ul class="site-nav-list">
-          <li>
-            <a href="index.html">
-              <span>Home</span>
-            </a>
-          </li>
-          <li>
-            <a href="history.html" aria-current="page">
-              <span>History</span>
-            </a>
-          </li>
-          <li>
-            <a href="contact.html">
-              <span>Contact</span>
-            </a>
-          </li>
-          <li class="resume-nav-item">
-            <a class="resume-nav-button" href="resume.html" aria-label="View resume" title="Resume">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M16 22a4 4 0 0 0-8 0"/><circle cx="12" cy="15" r="3"/></svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
+  <header class="page-nav-header" data-page-navigation>
+    <nav class="page-nav" aria-label="Primary">
+      <div class="page-nav-links" data-page-nav-links>
+        <a class="page-nav-link" href="index.html">About</a>
+        <a class="page-nav-link" href="experience.html">Experience</a>
+        <a class="page-nav-link" href="history.html" aria-current="page">History</a>
+        <a class="page-nav-link" href="extras.html">Extras</a>
+        <a class="page-nav-link" href="contact.html">Contact</a>
+        <a class="page-nav-link page-nav-resume" href="resume.html">Resume<svg class="page-nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M5 5h6v6"/></svg></a>
+        <span class="page-nav-indicator" data-page-nav-indicator aria-hidden="true"></span>
+      </div>
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-mobile-navigation">Menu</button>
+      <div class="mobile-nav-overlay" id="primary-mobile-navigation" role="dialog" aria-modal="true" aria-label="Primary navigation" hidden>
+        <div class="mobile-nav-links">
+          <a class="mobile-nav-link" href="index.html">About</a>
+          <a class="mobile-nav-link" href="experience.html">Experience</a>
+          <a class="mobile-nav-link" href="history.html" aria-current="page">History</a>
+          <a class="mobile-nav-link" href="extras.html">Extras</a>
+          <a class="mobile-nav-link" href="contact.html">Contact</a>
+          <a class="mobile-nav-link mobile-nav-resume" href="resume.html">Resume<svg class="page-nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M5 5h6v6"/></svg></a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -63,54 +58,57 @@
                 <div class="history-period" aria-label="2018 to 2022">
                   <time datetime="2018">2018</time><span aria-hidden="true">–</span><time datetime="2022">2022</time>
                 </div>
-                <button class="history-marker" type="button" tabindex="0" aria-label="2018 to 2022, SMK Seksyen 9, SPM 2022" aria-describedby="history-detail-school" aria-controls="history-detail-school" aria-expanded="false">
+                <button class="history-marker" type="button" tabindex="0" aria-label="2018 to 2022, SMK Seksyen 9, SPM 2022, result 3A 3B 2C" aria-describedby="history-detail-school" aria-controls="history-detail-school" aria-expanded="false">
                   <span class="history-monogram" aria-hidden="true">SMK</span>
                   <img src="Asset/Images/SMK_Seksyen_9_Shah_Alam_Crest.png" alt="SMK Seksyen 9 crest">
                 </button>
                 <div class="history-tooltip" id="history-detail-school" role="tooltip">
                   <strong>SMK Seksyen 9</strong>
                   <span>SPM 2022</span>
+                  <span>Result: 3A 3B 2C</span>
                   <span>2018–2022</span>
                 </div>
                 <div class="history-caption">
                   <h2 class="history-school">SMK Seksyen 9</h2>
-                  <p class="history-qualification">SPM 2022</p>
+                  <p class="history-qualification">SPM 2022 · 3A 3B 2C</p>
                 </div>
               </li>
               <li class="history-stop">
                 <div class="history-period" aria-label="2023 to 2024">
                   <time datetime="2023">2023</time><span aria-hidden="true">–</span><time datetime="2024">2024</time>
                 </div>
-                <button class="history-marker" type="button" tabindex="0" aria-label="2023 to 2024, KMKK, Matriculation Certificate" aria-describedby="history-detail-college" aria-controls="history-detail-college" aria-expanded="false">
+                <button class="history-marker" type="button" tabindex="0" aria-label="2023 to 2024, KMKK, Matriculation Certificate, CGPA 3.59" aria-describedby="history-detail-college" aria-controls="history-detail-college" aria-expanded="false">
                   <span class="history-monogram" aria-hidden="true">KMKK</span>
                   <img src="Asset/Images/kmkk.jpg" alt="KMKK crest">
                 </button>
                 <div class="history-tooltip" id="history-detail-college" role="tooltip">
                   <strong>KMKK</strong>
                   <span>Matriculation Certificate</span>
+                  <span>CGPA 3.59</span>
                   <span>2023–2024</span>
                 </div>
                 <div class="history-caption">
                   <h2 class="history-school">KMKK</h2>
-                  <p class="history-qualification">Matriculation Certificate</p>
+                  <p class="history-qualification">Matriculation Certificate · CGPA 3.59</p>
                 </div>
               </li>
               <li class="history-stop">
                 <div class="history-period" aria-label="2024 to present">
                   <time datetime="2024">2024</time><span aria-hidden="true">–</span><span class="history-present">Present</span>
                 </div>
-                <button class="history-marker" type="button" tabindex="0" aria-label="2024 to present, UTeM, Bachelor's Degree in Software Development" aria-describedby="history-detail-university" aria-controls="history-detail-university" aria-expanded="false">
+                <button class="history-marker" type="button" tabindex="0" aria-label="2024 to present, UTeM, Bachelor's Degree in Software Development, current CGPA 3.31" aria-describedby="history-detail-university" aria-controls="history-detail-university" aria-expanded="false">
                   <span class="history-monogram" aria-hidden="true">UTeM</span>
                   <img src="Asset/Images/Logo_utem.jpg" alt="UTeM logo">
                 </button>
                 <div class="history-tooltip" id="history-detail-university" role="tooltip">
                   <strong>UTeM</strong>
                   <span>Bachelor's Degree in Software Development</span>
+                  <span>Current CGPA 3.31</span>
                   <span>2024–Present</span>
                 </div>
                 <div class="history-caption">
                   <h2 class="history-school">UTeM</h2>
-                  <p class="history-qualification">Bachelor's Degree in Software Development</p>
+                  <p class="history-qualification">Bachelor's Degree in Software Development · Current CGPA 3.31</p>
                 </div>
               </li>
             </ol>

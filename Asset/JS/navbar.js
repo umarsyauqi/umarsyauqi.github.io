@@ -1,143 +1,176 @@
-document.querySelectorAll("[data-scroll-spy]").forEach((nav) => {
-  const bubble = nav.querySelector("[data-nav-indicator]");
-  const links = Array.from(
-    nav.querySelectorAll(".site-nav-list > li:not(.resume-nav-item) > a")
-  );
-  const items = links.map((link) => ({
-    link,
-    section: link.getAttribute("href").startsWith("#")
-      ? document.getElementById(link.getAttribute("href").slice(1))
-      : null
-  }));
-  const validItems = items.filter((item) => item.section);
+document.querySelectorAll("[data-page-navigation]").forEach((header) => {
+  const linksContainer = header.querySelector("[data-page-nav-links]");
+  const indicator = header.querySelector("[data-page-nav-indicator]");
+  const menuButton = header.querySelector(".mobile-menu-toggle");
+  const overlay = header.querySelector(".mobile-nav-overlay");
 
-  if (!bubble || links.length === 0) {
+  if (!linksContainer || !indicator || !menuButton || !overlay) {
+    console.error("Page navigation markup is incomplete.", header);
     return;
   }
 
-  items
-    .filter((item) => item.link.getAttribute("href").startsWith("#") && !item.section)
-    .forEach((item) => {
-      console.error("Scroll-spy link has no matching section:", item.link.getAttribute("href"));
-    });
+  const desktopLinks = Array.from(
+    linksContainer.querySelectorAll(".page-nav-link:not(.page-nav-resume)")
+  );
+  const mobileLinks = Array.from(overlay.querySelectorAll(".mobile-nav-link"));
+  const activeLink = desktopLinks.find((link) => link.getAttribute("aria-current") === "page");
+  const resumeLink = linksContainer.querySelector(".page-nav-resume");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  let activeLink = links.find((link) => link.hasAttribute("aria-current")) || links[0];
-  let slideAnimation = null;
+  if (!activeLink || mobileLinks.length === 0) {
+    console.error("Page navigation requires active desktop and mobile links.", header);
+    return;
+  }
 
-  const getBubbleLeft = () => {
-    const navBounds = nav.getBoundingClientRect();
-    const bubbleBounds = bubble.getBoundingClientRect();
-    return bubbleBounds.left - navBounds.left - nav.clientLeft + nav.scrollLeft;
-  };
+  let menuOpen = false;
+  let lastScrollY = window.scrollY;
+  let indicatorTarget = activeLink;
 
-  const positionBubble = (link, animate = true) => {
-    const navBounds = nav.getBoundingClientRect();
+  const positionIndicator = (link, animate) => {
+    indicatorTarget = link;
     const linkBounds = link.getBoundingClientRect();
-    const targetLeft = linkBounds.left - navBounds.left - nav.clientLeft + nav.scrollLeft;
-    const fromLeft = bubble.getBoundingClientRect().width > 0
-      ? getBubbleLeft()
-      : targetLeft;
+    const containerBounds = linksContainer.getBoundingClientRect();
 
-    if (slideAnimation) {
-      bubble.style.transform = `translateX(${fromLeft}px)`;
-      slideAnimation.cancel();
-      slideAnimation = null;
-    }
-
-    bubble.style.width = `${linkBounds.width}px`;
-    activeLink = link;
-
-    links.forEach((item) => {
-      if (item === link) {
-        item.setAttribute("aria-current", "page");
-      } else {
-        item.removeAttribute("aria-current");
-      }
-    });
-
-    if (
-      !animate ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      typeof bubble.animate !== "function"
-    ) {
-      bubble.style.transform = `translateX(${targetLeft}px)`;
+    if (linkBounds.width === 0) {
       return;
     }
 
-    slideAnimation = bubble.animate([
-      { transform: `translateX(${fromLeft}px) scaleX(1) scaleY(1)` },
-      {
-        transform: `translateX(${targetLeft}px) scaleX(1.15) scaleY(.92)`,
-        offset: .72,
-        easing: "cubic-bezier(.34, 1.56, .64, 1)"
-      },
-      { transform: `translateX(${targetLeft}px) scaleX(1) scaleY(1)` }
-    ], {
-      duration: 500,
-      easing: "cubic-bezier(.34, 1.56, .64, 1)",
-      fill: "forwards"
-    });
+    const left = linkBounds.left - containerBounds.left;
+    const instant = !animate || reducedMotion.matches;
 
-    const animation = slideAnimation;
-    animation.onfinish = () => {
-      bubble.style.transform = `translateX(${targetLeft}px)`;
-      animation.cancel();
-      if (slideAnimation === animation) {
-        slideAnimation = null;
-      }
-    };
+    if (instant) {
+      indicator.style.transition = "none";
+    } else {
+      indicator.style.removeProperty("transition");
+    }
+
+    indicator.style.width = `${linkBounds.width}px`;
+    indicator.style.transform = `translateX(${left}px)`;
+
+    if (instant) {
+      window.requestAnimationFrame(() => indicator.style.removeProperty("transition"));
+    }
   };
 
-  const setActiveLink = (link, animate = true) => {
-    positionBubble(link, animate);
+  const restoreActiveIndicator = () => {
+    const focusedLink = desktopLinks.find((link) => link === document.activeElement);
+    positionIndicator(focusedLink || activeLink, true);
+  };
+  const repositionIndicator = () => {
+    window.requestAnimationFrame(() => positionIndicator(indicatorTarget, false));
   };
 
-  nav.classList.add("is-enhanced");
-  setActiveLink(activeLink, false);
-  window.addEventListener("resize", () => setActiveLink(activeLink, false), { passive: true });
-  window.addEventListener("load", () => setActiveLink(activeLink, false), { once: true });
-
-  links.forEach((link) => {
-    link.addEventListener("click", () => setActiveLink(link));
-    link.addEventListener("pointerdown", () => bubble.classList.add("is-pressed"));
+  desktopLinks.forEach((link) => {
+    link.addEventListener("mouseenter", () => positionIndicator(link, true));
+    link.addEventListener("focus", () => positionIndicator(link, true));
   });
-  window.addEventListener("pointerup", () => bubble.classList.remove("is-pressed"));
-  window.addEventListener("pointercancel", () => bubble.classList.remove("is-pressed"));
-
-  if (validItems.length === 0) {
-    return;
+  linksContainer.addEventListener("mouseleave", restoreActiveIndicator);
+  linksContainer.addEventListener("focusout", (event) => {
+    if (!linksContainer.contains(event.relatedTarget)) {
+      positionIndicator(activeLink, true);
+    }
+  });
+  if (resumeLink) {
+    resumeLink.addEventListener("mouseenter", () => positionIndicator(activeLink, true));
+    resumeLink.addEventListener("focus", () => positionIndicator(activeLink, true));
   }
 
-  if (!("IntersectionObserver" in window)) {
-    console.error("IntersectionObserver is required for navigation scroll-spy.");
-    return;
+  positionIndicator(activeLink, false);
+  window.addEventListener("resize", repositionIndicator, { passive: true });
+  window.addEventListener("load", repositionIndicator, { once: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(repositionIndicator);
   }
 
-  const sectionLinks = new Map(
-    validItems.map(({ link, section }) => [section, link])
-  );
-  const observer = new IntersectionObserver((entries) => {
-    const visibleSections = entries.filter((entry) => entry.isIntersecting);
-    if (visibleSections.length === 0) {
+  const updateHeader = () => {
+    const currentScrollY = window.scrollY;
+    const scrollingDown = currentScrollY > lastScrollY;
+    const keepVisible =
+      reducedMotion.matches ||
+      currentScrollY <= 120 ||
+      !scrollingDown ||
+      menuOpen ||
+      header.contains(document.activeElement);
+
+    header.classList.toggle("is-scrolled", currentScrollY > 24);
+    header.classList.toggle("is-hidden", !keepVisible);
+    lastScrollY = currentScrollY;
+  };
+
+  header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
+  header.addEventListener("focusout", () => window.setTimeout(updateHeader, 0));
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+
+  const setMenuOpen = (open, restoreFocus) => {
+    menuOpen = open;
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.textContent = open ? "Close" : "Menu";
+    header.classList.toggle("is-menu-open", open);
+    document.body.classList.toggle("nav-menu-open", open);
+
+    if (open) {
+      header.classList.remove("is-hidden");
+      overlay.hidden = false;
+      window.requestAnimationFrame(() => {
+        if (!menuOpen) {
+          return;
+        }
+        overlay.classList.add("is-open");
+        mobileLinks[0].focus();
+      });
       return;
     }
 
-    const center = window.innerHeight * .3;
-    const currentSection = visibleSections.reduce((closest, entry) =>
-      Math.abs(entry.boundingClientRect.top - center) <
-      Math.abs(closest.boundingClientRect.top - center)
-        ? entry
-        : closest
-    );
-    const currentLink = sectionLinks.get(currentSection.target);
-
-    if (currentLink) {
-      setActiveLink(currentLink);
+    overlay.classList.remove("is-open");
+    overlay.hidden = true;
+    if (restoreFocus) {
+      menuButton.focus();
     }
-  }, {
-    rootMargin: "-15% 0px -55% 0px",
-    threshold: 0
+  };
+
+  menuButton.addEventListener("click", () => setMenuOpen(!menuOpen, true));
+  mobileLinks.forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false, false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (!menuOpen) {
+      return;
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setMenuOpen(false, true);
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusableLinks = [menuButton, ...mobileLinks];
+      const firstLink = focusableLinks[0];
+      const lastLink = focusableLinks[focusableLinks.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstLink) {
+        event.preventDefault();
+        lastLink.focus();
+      } else if (!event.shiftKey && document.activeElement === lastLink) {
+        event.preventDefault();
+        firstLink.focus();
+      } else if (!focusableLinks.includes(document.activeElement)) {
+        event.preventDefault();
+        firstLink.focus();
+      }
+    }
   });
 
-  validItems.forEach(({ section }) => observer.observe(section));
+  const updateMotionPreference = () => {
+    if (reducedMotion.matches) {
+      header.classList.remove("is-hidden");
+    }
+    updateHeader();
+  };
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener("change", updateMotionPreference);
+  } else if (reducedMotion.addListener) {
+    reducedMotion.addListener(updateMotionPreference);
+  }
 });

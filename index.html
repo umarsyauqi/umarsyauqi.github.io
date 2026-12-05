@@ -12,48 +12,11 @@
   <link rel="stylesheet" href="Asset/CSS_art_colors/style.css">
 </head>
 <body>
-  <svg class="glass-filter-defs" aria-hidden="true" focusable="false">
-    <filter id="liquid-glass" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.015 0.02" numOctaves="2" seed="4" result="glass-noise" />
-      <feDisplacementMap in="SourceGraphic" in2="glass-noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </svg>
-
   <a class="skip-link" href="#main">Skip to content</a>
 
   <aside class="motif-rail" aria-hidden="true">
     <span>✿</span><span>◇</span><span>☼</span><span>✳</span><span>♧</span><span>✿</span><span>◇</span><span>☼</span>
   </aside>
-
-  <header class="site-header liquid-glass-header">
-    <div class="header-inner">
-      <nav class="site-nav" aria-label="Main navigation" data-scroll-spy>
-        <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
-        <ul class="site-nav-list">
-          <li>
-            <a href="index.html" aria-current="page">
-              <span>Home</span>
-            </a>
-          </li>
-          <li>
-            <a href="history.html">
-              <span>History</span>
-            </a>
-          </li>
-          <li>
-            <a href="contact.html">
-              <span>Contact</span>
-            </a>
-          </li>
-          <li class="resume-nav-item">
-            <a class="resume-nav-button" href="resume.html" aria-label="View resume" title="Resume">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M16 22a4 4 0 0 0-8 0"/><circle cx="12" cy="15" r="3"/></svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
 
   <main id="main">
     <div class="page-shell" id="top">
@@ -67,6 +30,17 @@
           <p class="hero-greeting">Hello, I'm</p>
           <h1 class="hero-name" id="hero-title"><span>Umar</span> <span>Syauqi</span></h1>
           <p class="hero-intro">I'm a student at Universiti Teknikal Malaysia Melaka, learning through thoughtful work, collaboration, and the ideas worth bringing to life.</p>
+          <nav class="hero-nav" aria-label="Primary">
+            <a href="index.html" aria-current="page">About</a>
+            <a href="experience.html">Experience</a>
+            <a href="history.html">History</a>
+            <a href="extras.html">Extras</a>
+            <a href="contact.html">Contact</a>
+            <a class="hero-nav-resume" href="resume.html">
+              Resume
+              <svg class="page-nav-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M5 5h6v6"/></svg>
+            </a>
+          </nav>
           <div class="hero-meta">
             <span>Universiti Teknikal Malaysia Melaka</span>
             <span>Student ID&nbsp; B032410625</span>
@@ -110,6 +84,5 @@
       </footer>
     </div>
   </main>
-  <script src="Asset/JS/navbar.js"></script>
 </body>
 </html>
