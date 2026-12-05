@@ -175,29 +175,18 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
   border-radius: 0;
   box-shadow: 0 20px 50px rgba(15, 23, 42, .12);
 }
+.hero-photo figcaption {
+  margin-top: 12px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
 
 .hero-copy {
   min-width: 0;
   text-align: left;
-}
-.hero-copy > .eyebrow {
-  display: flex;
-  align-items: center;
-  margin: 0 0 22px;
-  color: #8a94a6;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: .08em;
-}
-.status-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: #62aa84;
-  box-shadow: 0 0 0 4px #62aa8415;
-  flex-shrink: 0;
 }
 
 .hero-greeting {
@@ -225,54 +214,21 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
 .hero-intro {
   max-width: 480px;
   margin: 24px 0 0;
-  color: #8a94a6;
+  color: #0b1220;
+  font-family: "Times New Roman", Times, serif;
   font-size: 17px;
   line-height: 1.7;
 }
 .hero-meta { display: none; }
-.hero-link {
-  min-height: 52px;
-  margin-top: 32px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 24px;
-  border-radius: 999px;
-  background: #0b1220;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-.hero-link:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(9, 16, 32, .2);
-}
-.hero-arrow {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.hero-link:hover .hero-arrow { animation: hero-arrow-bounce 600ms ease infinite; }
 
 .hero-copy > * { animation: hero-fade-up 600ms ease both; }
 .hero-copy > :nth-child(1) { animation-delay: 100ms; }
 .hero-copy > :nth-child(2) { animation-delay: 200ms; }
 .hero-copy > :nth-child(3) { animation-delay: 300ms; }
-.hero-copy > :nth-child(4) { animation-delay: 400ms; }
-.hero-copy > :nth-child(5) { animation-delay: 500ms; }
 
 @keyframes hero-fade-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
-}
-@keyframes hero-arrow-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
 }
 
 .hero-illustration {
@@ -586,19 +542,10 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
 .resume-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
   min-width: 0;
   color: #0b1220;
   font-size: 18px;
 }
-.resume-status-dot {
-  width: 10px;
-  height: 10px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #22c55e;
-}
-.resume-title-short { display: none; }
 .resume-actions {
   display: flex;
   align-items: center;
@@ -711,9 +658,7 @@ a:focus-visible { outline: 2px solid #6d83c7; outline-offset: 5px; }
     padding-left: 6px;
   }
   .resume-topbar { padding: 0 16px; }
-  .resume-brand { gap: 8px; font-size: 16px; }
-  .resume-title-full { display: none; }
-  .resume-title-short { display: inline; }
+  .resume-brand { font-size: 16px; }
   .resume-actions { gap: 8px; }
   .resume-download { padding: 10px 12px; font-size: 13px; }
   .resume-card {
